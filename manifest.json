@@ -1,0 +1,22 @@
+{
+  "name": "NIT Tools V1 — Admin Key Manager",
+  "short_name": "NIT Admin",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0810",
+  "theme_color": "#ff3b9a",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
