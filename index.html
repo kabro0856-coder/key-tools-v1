@@ -544,6 +544,7 @@
                 <label class="chk-row"><input type="checkbox" id="fComment" checked /><span>Auto Comment</span></label>
                 <label class="chk-row"><input type="checkbox" id="fWatch" checked /><span>Auto Watch Scroll</span></label>
                 <label class="chk-row"><input type="checkbox" id="fLike" checked /><span>Auto Like</span></label>
+                <label class="chk-row"><input type="checkbox" id="fDownload" checked /><span>Download Video / Profile</span></label>
               </div>
               <button class="btn btn-hero" id="saveFeatBtn" style="width:100%;height:40px">💾 រក្សាទុកការកំណត់មុខងារ</button>
             </div>
@@ -707,7 +708,7 @@
         const bc = st==="active"?"b-active":st==="pending"?"b-pending":st==="expired"?"b-expired":"b-paused";
         return `<tr>
           <td><span class="key-code" data-copy="${esc(it.key)}">${esc(it.key)}</span></td>
-          <td>${esc(it.note || "—")}</td>
+          <td>${esc(it.account_name || it.note || "—")}${(it.account_phone || it.google_email) ? `<div class="muted-cell">${esc([it.account_phone, it.google_email].filter(Boolean).join(" • "))}</div>` : ""}</td>
           <td><span class="badge ${bc}">${st}</span></td>
           <td>${Number(it.days)===0?"∞":it.days+"d"}</td>
           <td>${fmtDate(it.expires_at)}<div class="muted-cell">${fmtRemain(it)}</div></td>
@@ -822,7 +823,7 @@
     $("saveFeatBtn").addEventListener("click", () => saveCfg({
       feat_photo: $("fPhoto").checked, feat_reels: $("fReels").checked,
       feat_share: $("fShare").checked, feat_comment: $("fComment").checked,
-      feat_watch: $("fWatch").checked, feat_like: $("fLike").checked,
+      feat_watch: $("fWatch").checked, feat_like: $("fLike").checked, feat_download: $("fDownload").checked,
     }, "⚙️ រក្សាទុកការកំណត់មុខងាររួចរាល់!"));
 
     // Auth
@@ -873,7 +874,7 @@
           $("cfgYt").value = d.link_youtube || ""; $("cfgFb").value = d.link_facebook || "";
           $("fPhoto").checked = d.feat_photo !== false; $("fReels").checked = d.feat_reels !== false;
           $("fShare").checked = d.feat_share !== false; $("fComment").checked = d.feat_comment !== false;
-          $("fWatch").checked = d.feat_watch !== false; $("fLike").checked = d.feat_like !== false;
+          $("fWatch").checked = d.feat_watch !== false; $("fLike").checked = d.feat_like !== false; $("fDownload").checked = d.feat_download !== false;
         });
       } else {
         if (unsubKeys) { unsubKeys(); unsubKeys = null; }
